@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Zone Object Tracker</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>AR Zone Object Tracker</h1>
+      <p>Client-side CV (OpenCV.js). Django serves reference data & telemetry.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        GPS Zone ID
+        <input id="zoneId" type="number" value="1" min="1" />
+      </label>
+      <label>
+        Quality vs Performance
+        <input id="quality" type="range" min="0" max="100" value="60" />
+      </label>
+      <label class="toggle">
+        <input id="debugToggle" type="checkbox" checked />
+        Debug overlay
+      </label>
+      <button id="startButton">Start</button>
+    </section>
+
+    <section class="status">
+      <div>OpenCV: <span id="opencvStatus">loading...</span></div>
+      <div>GPS: <span id="gpsStatus">idle</span></div>
+      <div>Reference: <span id="refStatus">idle</span></div>
+      <div>Tracking: <span id="trackStatus">idle</span></div>
+      <div>FPS: <span id="fpsStatus">0</span></div>
+      <div>Score: <span id="scoreStatus">0</span></div>
+    </section>
+
+    <section class="viewer">
+      <div class="viewer__stack">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <canvas id="debug"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
